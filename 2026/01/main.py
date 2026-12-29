@@ -1,3 +1,4 @@
+import math
 from collections import Counter
 from pprint import pprint
 
@@ -19,19 +20,13 @@ def parse(puzzle_input: str):
 def part1(data):
     """Solve and return the answer to part 1."""
     most_common = Counter(data).most_common(3)
-    result = 1
-    for id_number, count in most_common:
-        result *= id_number
-    return result
+    return math.prod(id_number for id_number, count in most_common)
 
 
 def part2(data):
     """Solve and return the answer to part 2."""
     least_common = Counter(data).most_common()[-3:]
-    result = 1
-    for id_number, count in least_common:
-        result *= id_number
-    return result
+    return math.prod(id_number for id_number, count in least_common)
 
 
 def solve(puzzle_input) -> tuple:
