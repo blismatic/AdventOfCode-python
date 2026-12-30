@@ -35,7 +35,16 @@ def part1(data):
 
 def part2(data):
     """Solve and return the answer to part 2."""
-    pass
+    reversed_waypoints = ["r", "v", "b", "g", "y", "o"]
+
+    counts = Counter(data)
+    # pprint(counts)
+    new_instructions = []
+    for waypoint in reversed_waypoints:
+        new_instructions.extend([waypoint] * counts[waypoint])
+    # print(new_instructions)
+    max_distance = part1(new_instructions)
+    return max_distance
 
 
 def solve(puzzle_input) -> tuple:
