@@ -19,16 +19,15 @@ def parse(puzzle_input: str):
 def part1(data):
     """Solve and return the answer to part 1."""
     waypoints = ["r", "o", "y", "g", "b", "v"]
+    positions = {waypoint: i for i, waypoint in enumerate(waypoints)}
+
     current_index = 0
     distance = 0
 
-    for i, instruction in enumerate(data):
-        # print(f"Step {i}: currently on: {waypoints[current_index]}, current distance: {distance}, new target: {instruction}")
-        current_index = (current_index + 1) % len(waypoints)
-        distance += 1
-        while waypoints[current_index] != instruction:
-            current_index = (current_index + 1) % len(waypoints)
-            distance += 1
+    for instruction in data:
+        next_index = positions[instruction]
+        distance += (next_index - current_index) % len(waypoints) or len(waypoints)
+        current_index = next_index
 
     return distance
 
@@ -38,11 +37,9 @@ def part2(data):
     reversed_waypoints = ["r", "v", "b", "g", "y", "o"]
 
     counts = Counter(data)
-    # pprint(counts)
     new_instructions = []
     for waypoint in reversed_waypoints:
         new_instructions.extend([waypoint] * counts[waypoint])
-    # print(new_instructions)
     max_distance = part1(new_instructions)
     return max_distance
 
