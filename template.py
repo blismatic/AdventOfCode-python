@@ -2,7 +2,7 @@ from pprint import pprint
 
 from aocd import get_data
 
-with open("01/example_input.txt", "r") as infile:
+with open("2026/01/example_input.txt", "r") as infile:
     example_input = infile.read()
 
 
